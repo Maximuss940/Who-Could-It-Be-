@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mafia Mystery: The Mole</title>
+<style>
+body { font-family: Georgia, serif; margin:0; background:#111; color:#f4f4f4; }
+header { background:#1a1a1a; padding:20px; text-align:center; }
+.container { max-width:900px; margin:auto; padding:20px; }
+.card { background:#1e1e1e; padding:20px; margin:20px 0; border-radius:10px; }
+img { width:100%; border-radius:10px; }
+button { margin-top:10px; padding:10px; background:#8b0000; color:white; border:none; border-radius:5px; cursor:pointer; }
+.hidden { display:none; }
+.hint { color:#ccc; font-style:italic; }
+.reveal { text-align:center; animation: fadeIn 2s ease-in; }
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+<source src="https://www.bensound.com/bensound-music/bensound-thejazzpiano.mp3" type="audio/mpeg">
+</audio>
+
+<header>
+<h1>🕵️ Mafia Mystery: The Mole</h1>
+<p>Uncover the truth...</p>
+</header>
+
+<div class="container">
+
+<div class="card" id="intro">
+<h2>Case Brief</h2>
+<p>Solve puzzles and investigate suspects to find the mole.</p>
+<button onclick="startGame()">Start</button>
+</div>
+
+<div class="card hidden" id="suspects">
+<h2>Suspect Profiles</h2>
+<p><b>Vito "The Knife" Romano</b> — Enforcer<br>Alibi: Claims he was collecting debts all night.</p>
+<p><b>Luca Bianchi</b> — Accountant<br>Alibi: Says he was managing the books in the office.</p>
+<p><b>Don Salvatore</b> — Boss<br>Alibi: Reports say he was alone in his office...</p>
+</div>
+
+<div class="card hidden" id="clue1">
+<h2>Puzzle 1</h2>
+<p>Decode: 2-15-19-19</p>
+<input id="a1"><button onclick="check1()">Submit</button><button onclick="hint1()">Hint</button>
+<p id="f1"></p><p id="h1" class="hint"></p>
+</div>
+
+<div class="card hidden" id="clue2">
+<h2>Puzzle 2</h2>
+<p>Unscramble: YTLANOSIPRE</p>
+<input id="a2"><button onclick="check2()">Submit</button><button onclick="hint2()">Hint</button>
+<p id="f2"></p><p id="h2" class="hint"></p>
+</div>
+
+<div class="card hidden" id="finalChoice">
+<h2>Final Decision</h2>
+<button onclick="finalAns('boss')">The Boss</button>
+<button onclick="finalAns('other')">Someone Else</button>
+<p id="final"></p>
+</div>
+
+<div class="card hidden reveal" id="revealScene">
+<h2>🎭 Final Reveal</h2>
+<p id="revealText"></p>
+</div>
+
+</div>
+
+<script>
+function startGame(){
+ document.getElementById('intro').classList.add('hidden');
+ document.getElementById('suspects').classList.remove('hidden');
+ document.getElementById('clue1').classList.remove('hidden');
+}
+
+function check1(){
+ let a=document.getElementById('a1').value.toLowerCase();
+ if(a==='boss'){
+ document.getElementById('f1').innerText='Correct.';
+ document.getElementById('clue2').classList.remove('hidden');
+ } else {document.getElementById('f1').innerText='Try again.';}
+}
+function hint1(){ document.getElementById('h1').innerText='A=1, B=2...'; }
+
+function check2(){
+ let a=document.getElementById('a2').value.toLowerCase();
+ if(a==='personality'){
+ document.getElementById('f2').innerText='Correct.';
+ document.getElementById('finalChoice').classList.remove('hidden');
+ } else {document.getElementById('f2').innerText='Try again.';}
+}
+function hint2(){ document.getElementById('h2').innerText='Think about the human mind.'; }
+
+function finalAns(c){
+ let result=document.getElementById('final');
+ if(c==='boss'){
+ result.innerHTML='You made your accusation...';
+ setTimeout(showReveal,1500);
+ } else {
+ result.innerHTML='❌ The real mole escapes justice...';
+ }
+}
+
+function showReveal(){
+ document.getElementById('revealScene').classList.remove('hidden');
+ document.getElementById('revealText').innerHTML=
+ "The room falls silent... Don Salvatore begins to laugh.<br><br>
+ 'You were right... but not entirely,' he mutters.<br><br>
+ His expression shifts — a different voice emerges.<br><br>
+ 'I am the one who made the deals... fed the police...'<br><br>
+ The boss... was both leader and traitor all along.";
+}
+</script>
+
+</body>
+</html>
